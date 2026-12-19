@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MGI Hotdog Stand in Oakville, Ontario. Hot dogs, burgers, sausages, fries and plenty of toppings.">
+  <title>MGI Hotdog Stand | Oakville, ON</title>
+  <style>
+    :root {
+      --ink: #202019;
+      --muted: #6d6a60;
+      --cream: #fff8e9;
+      --paper: #fffdf7;
+      --red: #c93424;
+      --yellow: #ffc84a;
+      --green: #315c3d;
+      --line: #eadfc9;
+      --shadow: 0 18px 50px rgba(48, 34, 12, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; }
+    .topbar {
+      display:flex; justify-content:space-between; align-items:center; gap:20px;
+      max-width:1160px; margin:auto; padding:20px 26px;
+    }
+    .brand { display:flex; align-items:center; gap:11px; text-decoration:none; font-weight:900; letter-spacing:-.04em; font-size:1.2rem; }
+    .brand-mark {
+      width:42px; height:42px; border-radius:13px; display:grid; place-items:center;
+      background:var(--yellow); font-size:1.45rem; transform:rotate(-5deg);
+    }
+    nav { display:flex; gap:27px; align-items:center; font-size:.93rem; font-weight:700; }
+    nav a { text-decoration:none; color:#555247; }
+    nav a:hover { color:var(--red); }
+    .nav-cta, .button {
+      display:inline-flex; align-items:center; justify-content:center; text-decoration:none;
+      background:var(--red); color:white; border-radius:999px; padding:13px 20px;
+      font-weight:800; border:0; transition:.2s ease;
+    }
+    .nav-cta:hover, .button:hover { background:#a9271b; transform:translateY(-2px); }
+    .hero-wrap { background:var(--cream); overflow:hidden; }
+    .hero {
+      max-width:1160px; margin:auto; padding:64px 26px 76px;
+      display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:45px;
+    }
+    .eyebrow { color:var(--green); text-transform:uppercase; letter-spacing:.15em; font-weight:900; font-size:.76rem; }
+    h1 { font-size:clamp(3.2rem, 7vw, 6.4rem); line-height:.91; letter-spacing:-.075em; margin:17px 0 22px; max-width:650px; }
+    h1 span { color:var(--red); }
+    .hero-copy { color:#5d594e; font-size:1.12rem; line-height:1.7; max-width:520px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:27px; }
+    .button.secondary { background:transparent; color:var(--ink); border:1.5px solid #cfc4ae; }
+    .button.secondary:hover { background:white; }
+    .hero-note { margin-top:22px; color:var(--muted); font-size:.88rem; }
+    .food-art {
+      min-height:400px; position:relative; display:grid; place-items:center;
+      border-radius:34px; background:#f5d78f; box-shadow:var(--shadow); overflow:hidden;
+      isolation:isolate;
+    }
+    .sun { position:absolute; width:300px; height:300px; border-radius:50%; background:#ffe8ad; top:-100px; right:-50px; z-index:-1; }
+    .burst { position:absolute; inset:20px; border:1px dashed rgba(119,77,22,.25); border-radius:26px; }
+    .hotdog { font-size:clamp(9rem, 19vw, 15rem); filter:drop-shadow(0 18px 9px rgba(80,42,8,.18)); transform:rotate(-13deg); }
+    .sticker {
+      position:absolute; right:25px; bottom:28px; background:var(--red); color:white;
+      width:116px; height:116px; border-radius:50%; display:grid; place-items:center;
+      text-align:center; font-weight:950; line-height:1.1; transform:rotate(9deg);
+      border:5px solid #f5d78f; box-shadow:0 7px 20px rgba(80,42,8,.15);
+    }
+    .rating-pill {
+      position:absolute; top:25px; left:25px; background:#fffdf7; border-radius:999px;
+      padding:10px 14px; font-weight:850; box-shadow:0 6px 18px rgba(80,42,8,.10);
+    }
+    .section { max-width:1160px; margin:auto; padding:78px 26px; }
+    .section-head { max-width:620px; margin-bottom:32px; }
+    .section h2 { font-size:clamp(2.2rem, 4vw, 3.5rem); line-height:1; letter-spacing:-.06em; margin:10px 0 14px; }
+    .section-head p, .muted { color:var(--muted); line-height:1.7; }
+    .menu-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .menu-card {
+      background:white; border:1px solid var(--line); border-radius:22px; padding:23px;
+      min-height:190px; box-shadow:0 8px 25px rgba(48,34,12,.04);
+    }
+    .menu-icon { font-size:2.25rem; }
+    .menu-card h3 { margin:17px 0 7px; font-size:1.2rem; }
+    .menu-card p { color:var(--muted); font-size:.93rem; line-height:1.55; margin:0; }
+    .callout {
+      margin-top:22px; padding:19px 22px; border-radius:16px; background:#f7f0df;
+      color:#5f5748; line-height:1.6; font-size:.93rem;
+    }
+    .reviews { background:#f7f1e5; }
+    .review-layout { display:grid; grid-template-columns:.7fr 1.3fr; gap:38px; align-items:center; }
+    .rating-big { font-size:5.2rem; letter-spacing:-.08em; line-height:1; font-weight:950; }
+    .stars { color:#e5a51b; letter-spacing:.08em; font-size:1.25rem; margin:9px 0; }
+    .review-card { background:white; border:1px solid var(--line); padding:27px; border-radius:22px; box-shadow:var(--shadow); }
+    blockquote { margin:0; font-size:1.25rem; line-height:1.55; font-weight:700; letter-spacing:-.02em; }
+    .review-source { color:var(--muted); margin-top:17px; font-size:.88rem; }
+    .details { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .detail-card { padding:25px; border:1px solid var(--line); border-radius:20px; background:white; }
+    .detail-card h3 { margin:0 0 10px; }
+    .detail-card p { color:var(--muted); line-height:1.7; margin:0; }
+    .detail-card a { color:var(--red); font-weight:800; text-decoration:none; }
+    .footer { background:#24251e; color:white; padding:35px 26px; }
+    .footer-inner { max-width:1160px; margin:auto; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:center; }
+    .footer small { color:#c9c5b8; }
+    @media (max-width:850px) {
+      .hero { grid-template-columns:1fr; padding-top:48px; }
+      .food-art { min-height:330px; }
+      .menu-grid { grid-template-columns:repeat(2,1fr); }
+      .review-layout { grid-template-columns:1fr; }
+    }
+    @media (max-width:560px) {
+      .topbar { padding:15px 18px; }
+      nav { gap:13px; font-size:.82rem; }
+      nav a:not(.nav-cta) { display:none; }
+      .hero, .section { padding-left:19px; padding-right:19px; }
+      .hero { padding-top:42px; padding-bottom:48px; }
+      .food-art { min-height:280px; }
+      .menu-grid, .details { grid-template-columns:1fr; }
+      .sticker { width:94px; height:94px; font-size:.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">🌭</span> MGI HOTDOG STAND</a>
+    <nav aria-label="Main navigation">
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Find us</a>
+      <a class="nav-cta" href="https://www.google.com/maps/search/?api=1&query=MGI+Hotdog+Stand%2C+1100+Kerr+St%2C+Oakville%2C+ON" target="_blank" rel="noopener">Get directions ↗</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero-wrap">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Oakville, Ontario · Fast, tasty & satisfying</div>
+          <h1>Good food.<br><span>Great dogs.</span></h1>
+          <p class="hero-copy">Hot dogs are just the beginning. Stop by MGI Hotdog Stand for a lineup of hot dogs, burgers, sausages, fries and all the toppings to make it yours.</p>
+          <div class="hero-actions">
+            <a class="button" href="#menu">Explore the menu</a>
+            <a class="button secondary" href="https://www.google.com/maps/search/?api=1&query=MGI+Hotdog+Stand%2C+1100+Kerr+St%2C+Oakville%2C+ON" target="_blank" rel="noopener">Find the stand ↗</a>
+          </div>
+          <p class="hero-note">⭐ 4.5 out of 5 · Based on 18 Google reviews · $10–20 per person</p>
+        </div>
+        <div class="food-art" aria-label="Hot dog illustration">
+          <div class="sun"></div><div class="burst"></div>
+          <div class="rating-pill">⭐ 4.5 / 5</div>
+          <div class="hotdog" aria-hidden="true">🌭</div>
+          <div class="sticker">MADE<br>TO HIT<br>THE SPOT!</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-head">
+        <div class="eyebrow">Something for everyone</div>
+        <h2>Come hungry.</h2>
+        <p>Whether you're in the mood for a classic hot dog or something with a little more kick, there's plenty to choose from.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card"><div class="menu-icon">🌭</div><h3>Hot Dogs</h3><p>Classic favourites and spicy options. Load yours up with your favourite toppings.</p></article>
+        <article class="menu-card"><div class="menu-icon">🍔</div><h3>Burgers</h3><p>A satisfying handheld favourite, made for a quick and tasty stop.</p></article>
+        <article class="menu-card"><div class="menu-icon">🌭</div><h3>Sausages</h3><p>More choices beyond the classic dog, including a cheese sausage mentioned by customers.</p></article>
+        <article class="menu-card"><div class="menu-icon">🍟</div><h3>Fries & extras</h3><p>Pair your meal with fries and finish it off with plenty of condiments.</p></article>
+      </div>
+      <div class="callout"><strong>Menu note:</strong> These are the food options mentioned in customer reviews, not a confirmed full menu. Ask the stand about today's selection and prices.</div>
+    </section>
+
+    <section class="reviews" id="reviews">
+      <div class="section">
+        <div class="review-layout">
+          <div>
+            <div class="eyebrow">Local love</div>
+            <h2>Good words from hungry people.</h2>
+            <div class="rating-big">4.5</div>
+            <div class="stars">★★★★★</div>
+            <p class="muted">Google rating · 18 reviews</p>
+          </div>
+          <div class="review-card">
+            <blockquote>“Lots of selection of hotdogs, burgers, sausages, and the fries are really good.”</blockquote>
+            <div class="review-source">— Customer review on Google</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="visit">
+      <div class="section-head">
+        <div class="eyebrow">Come say hello</div>
+        <h2>Find your way here.</h2>
+        <p>Drop by for dine-in or takeout at MGI Hotdog Stand in Oakville.</p>
+      </div>
+      <div class="details">
+        <div class="detail-card">
+          <h3>📍 Location</h3>
+          <p>1100 Kerr St<br>Oakville, ON L6M 0L4</p>
+          <p style="margin-top:14px"><a href="https://www.google.com/maps/search/?api=1&query=MGI+Hotdog+Stand%2C+1100+Kerr+St%2C+Oakville%2C+ON" target="_blank" rel="noopener">Open directions in Google Maps ↗</a></p>
+        </div>
+        <div class="detail-card">
+          <h3>🕒 Hours & service</h3>
+          <p>Hours can change. The listing currently says it opens at 12 p.m. on Friday; check Google Maps for the latest schedule before visiting.</p>
+          <p style="margin-top:14px">Dine-in · Takeout</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div><strong>🌭 MGI Hotdog Stand</strong><br><small>Oakville, Ontario</small></div>
+      <small>Website concept · Confirm menu, prices and hours with the stand.</small>
+    </div>
+  </footer>
+</body>
+</html>
